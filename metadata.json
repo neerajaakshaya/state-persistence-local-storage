@@ -1,0 +1,6 @@
+{
+  "name": "Persistly – State Persistence Playground",
+  "description": "Interactive browser storage developer lab for testing localStorage, sessionStorage, persistent filters, saved bookmarks, and autosaving forms.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

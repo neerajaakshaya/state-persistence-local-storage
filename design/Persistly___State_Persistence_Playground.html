@@ -1,0 +1,1628 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Persistly – State Persistence Playground</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="db96ec6c2f3b0fbb===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'light-primary': '#630ED4',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7C3AED',
+        'light-on-primary-container': '#EDE0FF',
+        'light-secondary': '#00687A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#57DFFE',
+        'light-on-secondary-container': '#006172',
+        'light-tertiary': '#7D3D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A15100',
+        'light-on-tertiary-container': '#FFE0CD',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#131B2E',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D2D9F4',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#EAEDFF',
+        'light-surface-container-high': '#E2E7FF',
+        'light-surface-container-highest': '#DAE2FD',
+        'light-on-surface': '#131B2E',
+        'light-surface-variant': '#E9DEF4',
+        'light-on-surface-variant': '#4A4455',
+        'light-outline': '#7B7487',
+        'light-outline-variant': '#CCC3D8',
+        'dark-primary': '#D2BBFF',
+        'dark-on-primary': '#3F008E',
+        'dark-primary-container': '#7C3AED',
+        'dark-on-primary-container': '#EDE0FF',
+        'dark-secondary': '#4CD7F6',
+        'dark-on-secondary': '#003640',
+        'dark-secondary-container': '#03B5D3',
+        'dark-on-secondary-container': '#00424E',
+        'dark-tertiary': '#FFB784',
+        'dark-on-tertiary': '#4F2500',
+        'dark-tertiary-container': '#A15100',
+        'dark-on-tertiary-container': '#FFE0CD',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1326',
+        'dark-on-background': '#DAE2FD',
+        'dark-surface': '#0B1326',
+        'dark-surface-dim': '#0B1326',
+        'dark-surface-bright': '#31394D',
+        'dark-surface-container-lowest': '#060E20',
+        'dark-surface-container-low': '#131B2E',
+        'dark-surface-container': '#171F33',
+        'dark-surface-container-high': '#222A3D',
+        'dark-surface-container-highest': '#2D3449',
+        'dark-on-surface': '#DAE2FD',
+        'dark-surface-variant': '#4A4455',
+        'dark-on-surface-variant': '#CCC3D8',
+        'dark-outline': '#958DA1',
+        'dark-outline-variant': '#4A4455',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@600;700;800&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-primary-container selection:text-dark-on-primary-container">
+  <div class="min-h-screen flex flex-col bg-dark-surface">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-40 border-b border-dark-outline-variant/60 bg-dark-surface/85 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <a href="#hero" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-secondary rounded-DEFAULT">
+          <div class="w-9 h-9 rounded-md bg-dark-primary-container flex items-center justify-center text-dark-on-primary-container shadow-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">layers</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface leading-none">Persistly</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface-variant">State Playground</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-6">
+          <a href="#overview" class="text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">Overview</a>
+          <a href="#playground" class="text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">Playground</a>
+          <a href="#filters" class="text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">Filters</a>
+          <a href="#bookmarks" class="text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">Bookmarks</a>
+          <a href="#smart-form" class="text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">Smart Form</a>
+          <a href="#inspector" class="text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">Inspector</a>
+          <a href="#code-examples" class="text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">Docs</a>
+          <a href="#faq" class="text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">FAQ</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <div id="storage-mode-badge" class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-dark-surface-container-high border border-dark-outline-variant/70">
+            <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span id="storage-mode-text" data-design-text-token="label-sm" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">Web Storage Active</span>
+          </div>
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-highest transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu" hidden class="lg:hidden border-t border-dark-outline-variant/60 bg-dark-surface-container-low px-4 py-4">
+        <nav aria-label="Mobile Navigation" class="grid grid-cols-2 gap-2">
+          <a href="#overview" class="px-3 py-2 rounded-DEFAULT text-label-lg text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface">Overview</a>
+          <a href="#playground" class="px-3 py-2 rounded-DEFAULT text-label-lg text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface">Playground</a>
+          <a href="#filters" class="px-3 py-2 rounded-DEFAULT text-label-lg text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface">Filters</a>
+          <a href="#bookmarks" class="px-3 py-2 rounded-DEFAULT text-label-lg text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface">Bookmarks</a>
+          <a href="#smart-form" class="px-3 py-2 rounded-DEFAULT text-label-lg text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface">Smart Form</a>
+          <a href="#inspector" class="px-3 py-2 rounded-DEFAULT text-label-lg text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface">Inspector</a>
+          <a href="#code-examples" class="px-3 py-2 rounded-DEFAULT text-label-lg text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface">Docs</a>
+          <a href="#faq" class="px-3 py-2 rounded-DEFAULT text-label-lg text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface">FAQ</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 1. Hero Section -->
+      <section id="hero" class="relative overflow-hidden border-b border-dark-outline-variant/40 bg-dark-surface-container-lowest">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div class="lg:col-span-6 flex flex-col gap-6">
+              <div class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-dark-surface-container border border-dark-outline-variant">
+                <span class="material-symbols-outlined text-[16px] text-dark-secondary" aria-hidden="true">bolt</span>
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface-variant">Interactive Browser Storage Developer Lab</span>
+              </div>
+
+              <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-dark-on-surface text-balance">
+                Your Data. Your State. Always in Sync.
+              </h1>
+
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant max-w-prose text-pretty">
+                Explore browser storage and build experiences that remember users. Test live key-value mutations, persistent filters, saved bookmarks, and autosaving forms powered by real Web Storage APIs.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-4 pt-2">
+                <!-- COMPONENT: button-primary -->
+                <a href="#playground" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-dark-primary-container text-dark-on-primary-container font-body text-label-lg hover:opacity-90 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-secondary transition-colors duration-state-change shadow-md">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">terminal</span>
+                  <span data-design-text-token="label-lg">Explore Playground</span>
+                </a>
+
+                <!-- COMPONENT: button-secondary -->
+                <a href="#code-examples" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-body text-label-lg hover:bg-dark-surface-container-highest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-secondary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+                  <span data-design-text-token="label-lg">View Documentation</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Visual Representation of Browser Storage -->
+            <div class="lg:col-span-6">
+              <div class="rounded-xl bg-dark-surface-container/90 backdrop-blur-md border border-dark-outline-variant p-6 shadow-xl flex flex-col gap-5">
+                <div class="flex items-center justify-between gap-4 pb-4 border-b border-dark-outline-variant/60">
+                  <div class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-dark-secondary text-[20px]" aria-hidden="true">hub</span>
+                    <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Browser Storage Architecture</span>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">window.Storage</span>
+                </div>
+
+                <!-- Client State Node -->
+                <div class="rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant/80 p-4 flex items-center justify-between gap-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-md bg-dark-surface-container-high flex items-center justify-center text-dark-on-surface">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">web</span>
+                    </div>
+                    <div>
+                      <p data-design-text-token="label-lg" class="font-body text-label-lg text-dark-on-surface">Application UI State</p>
+                      <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">JSON.stringify() / JSON.parse()</p>
+                    </div>
+                  </div>
+                  <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-dark-surface-container-high text-dark-secondary font-mono text-mono-sm">Live Sync</span>
+                </div>
+
+                <!-- Two Storage Targets -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="rounded-lg bg-dark-surface-container-low border border-dark-primary/40 p-4 flex flex-col gap-3">
+                    <div class="flex items-center justify-between">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-primary">localStorage</span>
+                      <span class="material-symbols-outlined text-dark-primary text-[18px]" aria-hidden="true">hard_drive</span>
+                    </div>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+                      Persists across browser restarts &amp; shared across same-origin tabs.
+                    </p>
+                    <div class="pt-2 border-t border-dark-outline-variant/40 flex items-center justify-between">
+                      <span data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface-variant">Active Keys</span>
+                      <span id="hero-local-count" data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-primary tabular-nums">0</span>
+                    </div>
+                  </div>
+
+                  <div class="rounded-lg bg-dark-surface-container-low border border-dark-secondary/40 p-4 flex flex-col gap-3">
+                    <div class="flex items-center justify-between">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-secondary">sessionStorage</span>
+                      <span class="material-symbols-outlined text-dark-secondary text-[18px]" aria-hidden="true">tab</span>
+                    </div>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+                      Scoped to the current tab lifecycle; cleared when the tab closes.
+                    </p>
+                    <div class="pt-2 border-t border-dark-outline-variant/40 flex items-center justify-between">
+                      <span data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface-variant">Active Keys</span>
+                      <span id="hero-session-count" data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-secondary tabular-nums">0</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Storage Overview -->
+      <section id="overview" class="py-16 border-b border-dark-outline-variant/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
+          <div class="flex flex-col gap-2 max-w-2xl">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface">
+              Storage Overview
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant">
+              Both APIs share the same synchronous key-value interface, but differ in lifetime and tab isolation.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-dark-surface-container/90 backdrop-blur-md border border-dark-outline-variant p-6 shadow-lg flex flex-col gap-4">
+              <header class="flex items-start justify-between gap-4">
+                <div class="flex flex-col gap-1">
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">localStorage</h3>
+                  <p data-design-text-token="label-sm" class="font-mono text-mono-sm text-dark-primary">Persistent Origin Storage</p>
+                </div>
+                <div class="w-10 h-10 rounded-md bg-dark-primary-container/25 flex items-center justify-center text-dark-primary">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">database</span>
+                </div>
+              </header>
+              <div class="flex flex-col gap-3">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+                  Retains data with no expiration date. Values survive page reloads, closed tabs, and full browser restarts until explicitly removed by your app or the user.
+                </p>
+                <ul class="flex flex-col gap-2 text-body-md text-dark-on-surface">
+                  <li class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[16px] text-dark-primary" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Ideal for themes, saved filters, and bookmarks</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[16px] text-dark-primary" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Shared across all tabs from the same origin</span>
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-dark-surface-container/90 backdrop-blur-md border border-dark-outline-variant p-6 shadow-lg flex flex-col gap-4">
+              <header class="flex items-start justify-between gap-4">
+                <div class="flex flex-col gap-1">
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">sessionStorage</h3>
+                  <p data-design-text-token="label-sm" class="font-mono text-mono-sm text-dark-secondary">Ephemeral Tab Storage</p>
+                </div>
+                <div class="w-10 h-10 rounded-md bg-dark-secondary/15 flex items-center justify-center text-dark-secondary">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">schedule</span>
+                </div>
+              </header>
+              <div class="flex flex-col gap-3">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+                  Maintains a separate storage area for each open tab or window. Data survives page refreshes in that tab, but is cleared immediately when the tab closes.
+                </p>
+                <ul class="flex flex-col gap-2 text-body-md text-dark-on-surface">
+                  <li class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[16px] text-dark-secondary" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Ideal for multi-step wizards and transient drafts</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[16px] text-dark-secondary" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Isolated per browser tab for parallel workflows</span>
+                  </li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <!-- Comparison Table -->
+          <!-- COMPONENT: table-standard -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto rounded-lg border border-dark-outline-variant bg-dark-surface-container/90">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-dark-surface-container-high border-b border-dark-outline-variant">
+                <tr>
+                  <th scope="col" class="px-5 py-3.5 text-dark-on-surface-variant">
+                    <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase tracking-wider">Characteristic</span>
+                  </th>
+                  <th scope="col" class="px-5 py-3.5 text-dark-primary">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md">localStorage</span>
+                  </th>
+                  <th scope="col" class="px-5 py-3.5 text-dark-secondary">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md">sessionStorage</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-dark-outline-variant/50">
+                <tr class="hover:bg-dark-surface-container-high/40 transition-colors duration-state-change">
+                  <td class="px-5 py-3.5 font-body text-label-lg text-dark-on-surface">Data Lifetime</td>
+                  <td class="px-5 py-3.5 font-body text-body-md text-dark-on-surface-variant">Persists until explicitly cleared</td>
+                  <td class="px-5 py-3.5 font-body text-body-md text-dark-on-surface-variant">Cleared when the page session / tab closes</td>
+                </tr>
+                <tr class="hover:bg-dark-surface-container-high/40 transition-colors duration-state-change">
+                  <td class="px-5 py-3.5 font-body text-label-lg text-dark-on-surface">Tab &amp; Window Scope</td>
+                  <td class="px-5 py-3.5 font-body text-body-md text-dark-on-surface-variant">Shared across all tabs on the same origin</td>
+                  <td class="px-5 py-3.5 font-body text-body-md text-dark-on-surface-variant">Isolated per individual browser tab</td>
+                </tr>
+                <tr class="hover:bg-dark-surface-container-high/40 transition-colors duration-state-change">
+                  <td class="px-5 py-3.5 font-body text-label-lg text-dark-on-surface">Survives Page Refresh</td>
+                  <td class="px-5 py-3.5 font-body text-body-md text-dark-on-surface-variant">Yes</td>
+                  <td class="px-5 py-3.5 font-body text-body-md text-dark-on-surface-variant">Yes</td>
+                </tr>
+                <tr class="hover:bg-dark-surface-container-high/40 transition-colors duration-state-change">
+                  <td class="px-5 py-3.5 font-body text-label-lg text-dark-on-surface">Value Format</td>
+                  <td class="px-5 py-3.5 font-body text-body-md text-dark-on-surface-variant">UTF-16 Strings (use JSON for objects)</td>
+                  <td class="px-5 py-3.5 font-body text-body-md text-dark-on-surface-variant">UTF-16 Strings (use JSON for objects)</td>
+                </tr>
+                <tr class="hover:bg-dark-surface-container-high/40 transition-colors duration-state-change">
+                  <td class="px-5 py-3.5 font-body text-label-lg text-dark-on-surface">Sent with HTTP Requests</td>
+                  <td class="px-5 py-3.5 font-body text-body-md text-dark-on-surface-variant">Never (client-side only)</td>
+                  <td class="px-5 py-3.5 font-body text-body-md text-dark-on-surface-variant">Never (client-side only)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Interactive Storage Playground -->
+      <section id="playground" class="py-16 border-b border-dark-outline-variant/40 bg-dark-surface-container-lowest/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface">
+                Interactive Storage Playground
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant">
+                Write, retrieve, update, and delete real key-value pairs in either storage engine.
+              </p>
+            </div>
+
+            <!-- Storage Selector -->
+            <div class="inline-flex p-1 rounded-md bg-dark-surface-container border border-dark-outline-variant self-start" role="group" aria-label="Select storage API">
+              <button id="pg-select-local" type="button" data-storage="local" class="px-4 py-2 rounded-DEFAULT font-mono text-mono-md bg-dark-primary-container text-dark-on-primary-container transition-colors duration-state-change">
+                localStorage
+              </button>
+              <button id="pg-select-session" type="button" data-storage="session" class="px-4 py-2 rounded-DEFAULT font-mono text-mono-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+                sessionStorage
+              </button>
+            </div>
+          </div>
+
+          <!-- Notification Area -->
+          <div id="pg-notification" hidden role="status" aria-live="polite" class="rounded-md px-4 py-3 border flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span id="pg-notification-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+              <span id="pg-notification-text" data-design-text-token="body-md" class="font-body text-body-md"></span>
+            </div>
+            <button id="pg-notification-close" type="button" aria-label="Dismiss notification" class="text-dark-on-surface-variant hover:text-dark-on-surface">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Key-Value Form -->
+            <div class="lg:col-span-5 rounded-lg bg-dark-surface-container/90 backdrop-blur-md border border-dark-outline-variant p-6 flex flex-col gap-5">
+              <div class="flex items-center justify-between">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Key-Value Editor</h3>
+                <span id="pg-active-badge" data-design-text-token="mono-sm" class="px-2.5 py-1 rounded-full bg-dark-primary-container/25 text-dark-primary font-mono text-mono-sm">localStorage</span>
+              </div>
+
+              <!-- COMPONENT: input-field-text -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg text-dark-on-surface">Storage Key</span>
+                <input id="pg-key-input" type="text" placeholder="e.g. persistly.demo.user" class="w-full rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant px-3.5 py-2.5 font-mono text-mono-md text-dark-on-surface placeholder:text-dark-outline focus:border-dark-secondary focus:ring-1 focus:ring-dark-secondary focus:outline-none transition-colors duration-state-change">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface-variant">Required for all storage operations</span>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg text-dark-on-surface">Storage Value (String or JSON)</span>
+                <textarea id="pg-value-input" rows="3" placeholder="e.g. {&#34;role&#34;:&#34;Lead Architect&#34;,&#34;theme&#34;:&#34;navy&#34;}" class="w-full rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant px-3.5 py-2.5 font-mono text-mono-md text-dark-on-surface placeholder:text-dark-outline focus:border-dark-secondary focus:ring-1 focus:ring-dark-secondary focus:outline-none transition-colors duration-state-change"></textarea>
+              </label>
+
+              <div class="grid grid-cols-2 gap-3 pt-1">
+                <button id="pg-btn-save" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-dark-primary-container text-dark-on-primary-container font-body text-label-lg hover:opacity-90 transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+                  <span data-design-text-token="label-lg">Save</span>
+                </button>
+                <button id="pg-btn-retrieve" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-body text-label-lg hover:bg-dark-surface-container-highest transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+                  <span data-design-text-token="label-lg">Retrieve</span>
+                </button>
+                <button id="pg-btn-update" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-dark-secondary text-dark-on-secondary font-body text-label-lg hover:opacity-90 transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                  <span data-design-text-token="label-lg">Update</span>
+                </button>
+                <button id="pg-btn-delete" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-dark-error-container text-dark-on-error-container font-body text-label-lg hover:opacity-90 transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                  <span data-design-text-token="label-lg">Delete</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Saved Key-Value Table -->
+            <div class="lg:col-span-7 flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Saved Key-Value Pairs</h3>
+                <span id="pg-table-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">0 items</span>
+              </div>
+
+              <div class="w-full overflow-x-auto rounded-lg border border-dark-outline-variant bg-dark-surface-container/90">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-dark-surface-container-high border-b border-dark-outline-variant">
+                    <tr>
+                      <th scope="col" class="px-4 py-3 text-dark-on-surface-variant">
+                        <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase tracking-wider">Key</span>
+                      </th>
+                      <th scope="col" class="px-4 py-3 text-dark-on-surface-variant">
+                        <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase tracking-wider">Value</span>
+                      </th>
+                      <th scope="col" class="px-4 py-3 text-right text-dark-on-surface-variant">
+                        <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase tracking-wider">Actions</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody id="pg-table-body" class="divide-y divide-dark-outline-variant/50">
+                    <!-- Populated by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Persistent Filters -->
+      <section id="filters" class="py-16 border-b border-dark-outline-variant/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface">
+                Persistent Filters
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant">
+                Filter and sort tasks below. Your active query, category, status, and sort order survive page refreshes via <code class="font-mono text-dark-secondary">localStorage</code>.
+              </p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span id="filter-sync-status" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-secondary">Synced to localStorage</span>
+              <button id="filter-reset-btn" type="button" class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-md bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface text-label-lg hover:bg-dark-surface-container-highest transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">restart_alt</span>
+                <span data-design-text-token="label-lg">Reset Filters</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Filter Toolbar -->
+          <div class="rounded-lg bg-dark-surface-container/90 border border-dark-outline-variant p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <label class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface-variant">Search Tasks</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+                <input id="filter-search" type="search" placeholder="Search title or tag..." class="w-full rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant pl-9 pr-3 py-2 font-body text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-dark-secondary focus:ring-1 focus:ring-dark-secondary focus:outline-none">
+              </div>
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface-variant">Category</span>
+              <select id="filter-category" class="w-full rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant px-3 py-2 font-body text-body-md text-dark-on-surface focus:border-dark-secondary focus:ring-1 focus:ring-dark-secondary focus:outline-none">
+                <option value="all">All Categories</option>
+                <option value="Storage">Storage</option>
+                <option value="Sync">Sync</option>
+                <option value="Forms">Forms</option>
+                <option value="Security">Security</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface-variant">Status</span>
+              <select id="filter-status" class="w-full rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant px-3 py-2 font-body text-body-md text-dark-on-surface focus:border-dark-secondary focus:ring-1 focus:ring-dark-secondary focus:outline-none">
+                <option value="all">All Statuses</option>
+                <option value="Active">Active</option>
+                <option value="In Review">In Review</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface-variant">Sort By</span>
+              <select id="filter-sort" class="w-full rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant px-3 py-2 font-body text-body-md text-dark-on-surface focus:border-dark-secondary focus:ring-1 focus:ring-dark-secondary focus:outline-none">
+                <option value="priority">Priority (High to Low)</option>
+                <option value="title">Title (A–Z)</option>
+                <option value="recent">Recently Updated</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Filtered Results Grid -->
+          <div id="filter-results-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Bookmarks Manager -->
+      <section id="bookmarks" class="py-16 border-b border-dark-outline-variant/40 bg-dark-surface-container-lowest/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface">
+                Bookmarks Manager
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant">
+                Save developer guides to your personal reading list. Bookmarks persist in <code class="font-mono text-dark-primary">localStorage</code>.
+              </p>
+            </div>
+
+            <!-- View Tabs: All Items vs Saved Items -->
+            <div class="inline-flex p-1 rounded-md bg-dark-surface-container border border-dark-outline-variant self-start" role="tablist" aria-label="Bookmarks view">
+              <button id="bm-tab-all" type="button" role="tab" aria-selected="true" class="px-4 py-2 rounded-DEFAULT font-body text-label-lg bg-dark-primary-container text-dark-on-primary-container transition-colors duration-state-change">
+                All Resources
+              </button>
+              <button id="bm-tab-saved" type="button" role="tab" aria-selected="false" class="px-4 py-2 rounded-DEFAULT font-body text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change inline-flex items-center gap-2">
+                <span>Saved Items</span>
+                <span id="bm-saved-count" class="px-2 py-0.5 rounded-full bg-dark-surface-container-high text-dark-secondary font-mono text-mono-sm tabular-nums">0</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="bookmarks-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Smart Form Persistence -->
+      <section id="smart-form" class="py-16 border-b border-dark-outline-variant/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 flex flex-col gap-4">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface">
+                Smart Form Persistence
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant">
+                Every keystroke is automatically serialized to <code class="font-mono text-dark-secondary">localStorage</code>. Refresh the page mid-entry and your draft restores seamlessly.
+              </p>
+
+              <div class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-5 flex flex-col gap-3 mt-2">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-lg" class="font-body text-label-lg text-dark-on-surface">Autosave Status</span>
+                  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-dark-surface-container-high">
+                    <span id="form-autosave-dot" class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+                    <span id="form-autosave-text" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface">Ready</span>
+                  </div>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+                  Draft key: <code class="font-mono text-dark-primary">persistly.smartForm</code>
+                </p>
+                <button id="form-clear-btn" type="button" class="self-start inline-flex items-center gap-2 px-4 py-2 rounded-md bg-dark-error-container text-dark-on-error-container font-body text-label-lg hover:opacity-90 transition-colors duration-state-change mt-1">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete_sweep</span>
+                  <span data-design-text-token="label-lg">Clear Saved Data</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7">
+              <form id="smart-profile-form" class="rounded-lg bg-dark-surface-container/90 backdrop-blur-md border border-dark-outline-variant p-6 sm:p-8 flex flex-col gap-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <label class="flex flex-col gap-1.5">
+                    <span data-design-text-token="label-lg" class="font-body text-label-lg text-dark-on-surface">Full Name</span>
+                    <input id="form-name" name="fullName" type="text" placeholder="Maya Lin" class="w-full rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant px-3.5 py-2.5 font-body text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-dark-secondary focus:ring-1 focus:ring-dark-secondary focus:outline-none">
+                  </label>
+
+                  <label class="flex flex-col gap-1.5">
+                    <span data-design-text-token="label-lg" class="font-body text-label-lg text-dark-on-surface">Developer Email</span>
+                    <input id="form-email" name="email" type="email" placeholder="maya@persistly.dev" class="w-full rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant px-3.5 py-2.5 font-body text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-dark-secondary focus:ring-1 focus:ring-dark-secondary focus:outline-none">
+                  </label>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <label class="flex flex-col gap-1.5">
+                    <span data-design-text-token="label-lg" class="font-body text-label-lg text-dark-on-surface">Role / Discipline</span>
+                    <input id="form-role" name="role" type="text" placeholder="Frontend Systems Engineer" class="w-full rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant px-3.5 py-2.5 font-body text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-dark-secondary focus:ring-1 focus:ring-dark-secondary focus:outline-none">
+                  </label>
+
+                  <label class="flex flex-col gap-1.5">
+                    <span data-design-text-token="label-lg" class="font-body text-label-lg text-dark-on-surface">Target Environment</span>
+                    <select id="form-env" name="environment" class="w-full rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant px-3.5 py-2.5 font-body text-body-md text-dark-on-surface focus:border-dark-secondary focus:ring-1 focus:ring-dark-secondary focus:outline-none">
+                      <option value="Production">Production</option>
+                      <option value="Staging">Staging</option>
+                      <option value="Local">Local</option>
+                    </select>
+                  </label>
+                </div>
+
+                <label class="flex flex-col gap-1.5">
+                  <span data-design-text-token="label-lg" class="font-body text-label-lg text-dark-on-surface">Workspace Notes</span>
+                  <textarea id="form-notes" name="notes" rows="3" placeholder="Notes about your state persistence strategy..." class="w-full rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant px-3.5 py-2.5 font-body text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-dark-secondary focus:ring-1 focus:ring-dark-secondary focus:outline-none"></textarea>
+                </label>
+
+                <label class="inline-flex items-center gap-3 cursor-pointer select-none">
+                  <input id="form-updates" name="updates" type="checkbox" class="w-4 h-4 rounded-sm bg-dark-surface-container-lowest border-dark-outline-variant text-dark-primary-container focus:ring-dark-secondary">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Enable cross-tab storage event notifications</span>
+                </label>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Storage Inspector -->
+      <section id="inspector" class="py-16 border-b border-dark-outline-variant/40 bg-dark-surface-container-lowest/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface">
+                Storage Inspector
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant">
+                Live audit of every key currently persisted across <code class="font-mono text-dark-primary">localStorage</code> and <code class="font-mono text-dark-secondary">sessionStorage</code>.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <select id="inspector-filter" aria-label="Filter inspector by storage type" class="rounded-md bg-dark-surface-container border border-dark-outline-variant px-3.5 py-2 font-body text-label-lg text-dark-on-surface focus:border-dark-secondary focus-visible:ring-2 focus-visible:ring-dark-secondary focus:outline-none">
+                <option value="all">All Storage Types</option>
+                <option value="localStorage">localStorage Only</option>
+                <option value="sessionStorage">sessionStorage Only</option>
+              </select>
+              <button id="inspector-clear-all" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-dark-error-container text-dark-on-error-container font-body text-label-lg hover:opacity-90 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete_forever</span>
+                <span data-design-text-token="label-lg">Clear All</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Visual Storage Usage Indicator (measured bytes only, no invented quota) -->
+          <div class="rounded-lg bg-dark-surface-container/90 border border-dark-outline-variant p-6 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-dark-secondary text-[22px]" aria-hidden="true">monitoring</span>
+                <div>
+                  <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Measured Storage Footprint</h3>
+                  <p data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface-variant">Proportional split of currently stored UTF-16 payload bytes (browser quota limits vary by engine)</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-6">
+                <div class="flex flex-col items-end">
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface-variant">Total Items</span>
+                  <span id="inspector-total-count" data-design-text-token="title-lg" class="font-mono text-title-lg text-dark-on-surface tabular-nums">0</span>
+                </div>
+                <div class="flex flex-col items-end">
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface-variant">Measured Size</span>
+                  <span id="inspector-total-bytes" data-design-text-token="title-lg" class="font-mono text-title-lg text-dark-secondary tabular-nums">0 B</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="w-full h-3 rounded-full bg-dark-surface-container-lowest overflow-hidden flex border border-dark-outline-variant/60">
+              <div id="usage-bar-local" class="h-full bg-dark-primary-container transition-colors duration-state-change" style="width: 50%"></div>
+              <div id="usage-bar-session" class="h-full bg-dark-secondary transition-colors duration-state-change" style="width: 50%"></div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 text-label-sm">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-dark-primary-container" aria-hidden="true"></span>
+                <span id="usage-label-local" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">localStorage: 0 B (0 keys)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-dark-secondary" aria-hidden="true"></span>
+                <span id="usage-label-session" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">sessionStorage: 0 B (0 keys)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inspector Table -->
+          <!-- COMPONENT: table-interactive -->
+          <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full overflow-x-auto rounded-lg border border-dark-outline-variant bg-dark-surface-container/90">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-dark-surface-container-high border-b border-dark-outline-variant">
+                <tr>
+                  <th scope="col" class="px-4 py-3 text-dark-on-surface-variant">
+                    <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase tracking-wider">Key</span>
+                  </th>
+                  <th scope="col" class="px-4 py-3 text-dark-on-surface-variant">
+                    <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase tracking-wider">Value</span>
+                  </th>
+                  <th scope="col" class="px-4 py-3 text-dark-on-surface-variant">
+                    <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase tracking-wider">Storage Type</span>
+                  </th>
+                  <th scope="col" class="px-4 py-3 text-dark-on-surface-variant">
+                    <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase tracking-wider">Size</span>
+                  </th>
+                  <th scope="col" class="px-4 py-3 text-right text-dark-on-surface-variant">
+                    <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase tracking-wider">Action</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="inspector-table-body" class="divide-y divide-dark-outline-variant/50">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Code Examples -->
+      <section id="code-examples" class="py-16 border-b border-dark-outline-variant/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+          <div class="flex flex-col gap-2 max-w-2xl">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface">
+              Code Examples
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant text-balance">
+              Copy-ready JavaScript patterns for reading, writing, removing, and serializing Web Storage data.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Snippet 1: localStorage.setItem() -->
+            <article class="rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant overflow-hidden flex flex-col">
+              <header class="px-4 py-3 bg-dark-surface-container-high border-b border-dark-outline-variant flex items-center justify-between gap-2">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-primary">localStorage.setItem()</span>
+                <button type="button" data-copy-target="code-set-item" class="copy-code-btn inline-flex items-center gap-1.5 px-3 py-1 rounded-DEFAULT bg-dark-surface-container text-dark-on-surface text-label-sm hover:bg-dark-surface-container-highest transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+                  <span data-design-text-token="label-sm">Copy</span>
+                </button>
+              </header>
+              <pre id="code-set-item" class="p-4 overflow-x-auto font-mono text-mono-md leading-relaxed text-dark-on-surface"><code><span class="text-dark-on-surface-variant">// Persist a user preference across browser restarts</span>
+<span class="text-dark-primary">localStorage</span>.<span class="text-dark-secondary">setItem</span>(<span class="text-success">&#39;persistly.theme&#39;</span>, <span class="text-success">&#39;dark-navy&#39;</span>);</code></pre>
+            </article>
+
+            <!-- Snippet 2: localStorage.getItem() -->
+            <article class="rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant overflow-hidden flex flex-col">
+              <header class="px-4 py-3 bg-dark-surface-container-high border-b border-dark-outline-variant flex items-center justify-between gap-2">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-primary">localStorage.getItem()</span>
+                <button type="button" data-copy-target="code-get-item" class="copy-code-btn inline-flex items-center gap-1.5 px-3 py-1 rounded-DEFAULT bg-dark-surface-container text-dark-on-surface text-label-sm hover:bg-dark-surface-container-highest transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+                  <span data-design-text-token="label-sm">Copy</span>
+                </button>
+              </header>
+              <pre id="code-get-item" class="p-4 overflow-x-auto font-mono text-mono-md leading-relaxed text-dark-on-surface"><code><span class="text-dark-on-surface-variant">// Retrieve value or fall back to a default</span>
+<span class="text-dark-primary">const</span> theme = <span class="text-dark-primary">localStorage</span>.<span class="text-dark-secondary">getItem</span>(<span class="text-success">&#39;persistly.theme&#39;</span>) ?? <span class="text-success">&#39;dark-navy&#39;</span>;</code></pre>
+            </article>
+
+            <!-- Snippet 3: localStorage.removeItem() -->
+            <article class="rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant overflow-hidden flex flex-col">
+              <header class="px-4 py-3 bg-dark-surface-container-high border-b border-dark-outline-variant flex items-center justify-between gap-2">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-primary">localStorage.removeItem()</span>
+                <button type="button" data-copy-target="code-remove-item" class="copy-code-btn inline-flex items-center gap-1.5 px-3 py-1 rounded-DEFAULT bg-dark-surface-container text-dark-on-surface text-label-sm hover:bg-dark-surface-container-highest transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+                  <span data-design-text-token="label-sm">Copy</span>
+                </button>
+              </header>
+              <pre id="code-remove-item" class="p-4 overflow-x-auto font-mono text-mono-md leading-relaxed text-dark-on-surface"><code><span class="text-dark-on-surface-variant">// Remove a single key without clearing other entries</span>
+<span class="text-dark-primary">localStorage</span>.<span class="text-dark-secondary">removeItem</span>(<span class="text-success">&#39;persistly.theme&#39;</span>);</code></pre>
+            </article>
+
+            <!-- Snippet 4: sessionStorage.setItem() -->
+            <article class="rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant overflow-hidden flex flex-col">
+              <header class="px-4 py-3 bg-dark-surface-container-high border-b border-dark-outline-variant flex items-center justify-between gap-2">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-secondary">sessionStorage.setItem()</span>
+                <button type="button" data-copy-target="code-session-set" class="copy-code-btn inline-flex items-center gap-1.5 px-3 py-1 rounded-DEFAULT bg-dark-surface-container text-dark-on-surface text-label-sm hover:bg-dark-surface-container-highest transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+                  <span data-design-text-token="label-sm">Copy</span>
+                </button>
+              </header>
+              <pre id="code-session-set" class="p-4 overflow-x-auto font-mono text-mono-md leading-relaxed text-dark-on-surface"><code><span class="text-dark-on-surface-variant">// Store tab-scoped state cleared when the tab closes</span>
+<span class="text-dark-secondary">sessionStorage</span>.<span class="text-dark-secondary">setItem</span>(<span class="text-success">&#39;wizard.step&#39;</span>, <span class="text-success">&#39;2&#39;</span>);</code></pre>
+            </article>
+
+            <!-- Snippet 5: JSON.stringify() and JSON.parse() -->
+            <article class="lg:col-span-2 rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant overflow-hidden flex flex-col">
+              <header class="px-4 py-3 bg-dark-surface-container-high border-b border-dark-outline-variant flex items-center justify-between gap-2">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-secondary">JSON.stringify() &amp; JSON.parse()</span>
+                <button type="button" data-copy-target="code-json" class="copy-code-btn inline-flex items-center gap-1.5 px-3 py-1 rounded-DEFAULT bg-dark-surface-container text-dark-on-surface text-label-sm hover:bg-dark-surface-container-highest transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+                  <span data-design-text-token="label-sm">Copy</span>
+                </button>
+              </header>
+              <pre id="code-json" class="p-4 overflow-x-auto font-mono text-mono-md leading-relaxed text-dark-on-surface"><code><span class="text-dark-on-surface-variant">// Serialize objects before storing, then parse safely on read</span>
+<span class="text-dark-primary">const</span> filters = { category: <span class="text-success">&#39;Storage&#39;</span>, sort: <span class="text-success">&#39;priority&#39;</span> };
+<span class="text-dark-primary">localStorage</span>.<span class="text-dark-secondary">setItem</span>(<span class="text-success">&#39;persistly.filters&#39;</span>, <span class="text-dark-secondary">JSON.stringify</span>(filters));
+
+<span class="text-dark-primary">const</span> raw = <span class="text-dark-primary">localStorage</span>.<span class="text-dark-secondary">getItem</span>(<span class="text-success">&#39;persistly.filters&#39;</span>);
+<span class="text-dark-primary">const</span> restored = raw ? <span class="text-dark-secondary">JSON.parse</span>(raw) : <span class="text-dark-primary">null</span>;</code></pre>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. FAQ Section -->
+      <section id="faq" class="py-16 bg-dark-surface-container-lowest/50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+          <div class="flex flex-col gap-2">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface">
+              Frequently Asked Questions
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant">
+              Key concepts behind browser storage persistence, tab lifecycles, and serialization.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-3" id="faq-accordion">
+            <div class="rounded-lg bg-dark-surface-container border border-dark-outline-variant overflow-hidden">
+              <button type="button" aria-expanded="true" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-dark-surface-container-high/50 transition-colors duration-state-change">
+                <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">What is localStorage?</span>
+                <span class="material-symbols-outlined text-dark-on-surface-variant transition-transform duration-state-change rotate-180" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="faq-panel px-5 pb-4 text-body-md text-dark-on-surface-variant">
+                <p data-design-text-token="body-md" class="text-balance">
+                  <code>localStorage</code> is a synchronous Web Storage API that lets web applications store key-value string pairs in the user&#39;s browser with no automatic expiration date. Data remains available across page reloads and browser restarts for the same origin.
+                </p>
+              </div>
+            </div>
+
+            <div class="rounded-lg bg-dark-surface-container border border-dark-outline-variant overflow-hidden">
+              <button type="button" aria-expanded="false" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-dark-surface-container-high/50 transition-colors duration-state-change">
+                <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">What is sessionStorage?</span>
+                <span class="material-symbols-outlined text-dark-on-surface-variant transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="faq-panel px-5 pb-4 text-body-md text-dark-on-surface-variant" hidden>
+                <p data-design-text-token="body-md">
+                  <code>sessionStorage</code> provides the same key-value API as <code>localStorage</code>, but scopes the stored data to a single browser tab or window session. Opening the same site in a new tab creates an isolated sessionStorage instance.
+                </p>
+              </div>
+            </div>
+
+            <div class="rounded-lg bg-dark-surface-container border border-dark-outline-variant overflow-hidden">
+              <button type="button" aria-expanded="false" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-dark-surface-container-high/50 transition-colors duration-state-change">
+                <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">What happens when a browser tab closes?</span>
+                <span class="material-symbols-outlined text-dark-on-surface-variant transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="faq-panel px-5 pb-4 text-body-md text-dark-on-surface-variant" hidden>
+                <p data-design-text-token="body-md">
+                  When a tab closes, all data in <code>sessionStorage</code> for that tab is immediately cleared by the browser. By contrast, all keys stored in <code>localStorage</code> remain intact on disk.
+                </p>
+              </div>
+            </div>
+
+            <div class="rounded-lg bg-dark-surface-container border border-dark-outline-variant overflow-hidden">
+              <button type="button" aria-expanded="false" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-dark-surface-container-high/50 transition-colors duration-state-change">
+                <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">How do you store JavaScript objects?</span>
+                <span class="material-symbols-outlined text-dark-on-surface-variant transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="faq-panel px-5 pb-4 text-body-md text-dark-on-surface-variant" hidden>
+                <p data-design-text-token="body-md">
+                  Because Web Storage only stores strings, serialize objects with <code>JSON.stringify(obj)</code> before calling <code>setItem()</code>, and wrap <code>JSON.parse(raw)</code> in a <code>try/catch</code> block when reading values back.
+                </p>
+              </div>
+            </div>
+
+            <div class="rounded-lg bg-dark-surface-container border border-dark-outline-variant overflow-hidden">
+              <button type="button" aria-expanded="false" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-dark-surface-container-high/50 transition-colors duration-state-change">
+                <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Is browser storage permanent?</span>
+                <span class="material-symbols-outlined text-dark-on-surface-variant transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="faq-panel px-5 pb-4 text-body-md text-dark-on-surface-variant" hidden>
+                <p data-design-text-token="body-md">
+                  No. While <code>localStorage</code> has no built-in expiration, users can clear site data at any time, private/incognito sessions wipe storage on exit, and browsers may evict origin data under storage pressure. Never treat browser storage as a replacement for a server database.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 10. Footer -->
+    <footer class="border-t border-dark-outline-variant/60 bg-dark-surface-container-lowest py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-8">
+        <div class="md:col-span-5 flex flex-col gap-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-md bg-dark-primary-container flex items-center justify-center text-dark-on-primary-container">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">layers</span>
+            </div>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Persistly</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant max-w-sm">
+            An interactive Web Storage developer playground for testing localStorage, sessionStorage, and client-side state persistence.
+          </p>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-2.5">
+          <h3 data-design-text-token="label-lg" class="font-body text-label-lg text-dark-on-surface">Playground</h3>
+          <a href="#overview" class="text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">Storage Overview</a>
+          <a href="#playground" class="text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">Key-Value Sandbox</a>
+          <a href="#filters" class="text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">Persistent Filters</a>
+          <a href="#inspector" class="text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">Storage Inspector</a>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-2.5">
+          <h3 data-design-text-token="label-lg" class="font-body text-label-lg text-dark-on-surface">Documentation</h3>
+          <a href="#code-examples" class="text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">Web Storage API Snippets</a>
+          <a href="#code-examples" class="text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">JSON Serialization Guide</a>
+          <a href="#faq" class="text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">Storage Lifecycle FAQ</a>
+        </div>
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-6 border-t border-dark-outline-variant/40 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface-variant">
+          © 2026 Persistly – State Persistence Playground. All rights reserved.
+        </p>
+        <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">
+          Built with Semantic HTML &amp; Web Storage APIs
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Safe Storage Wrapper with in-memory fallback for sandboxed iframes
+      var memoryFallback = { local: {}, session: {} };
+      var usingFallback = false;
+
+      function getNativeStorage(kind) {
+        try {
+          var s = kind === 'session' ? window.sessionStorage : window.localStorage;
+          var probeKey = '__persistly_probe__';
+          s.setItem(probeKey, '1');
+          s.removeItem(probeKey);
+          return s;
+        } catch (err) {
+          usingFallback = true;
+          return null;
+        }
+      }
+
+      var StorageBridge = {
+        getItem: function (kind, key) {
+          var s = getNativeStorage(kind);
+          if (s) {
+            try { return s.getItem(key); } catch (e) { return null; }
+          }
+          return Object.prototype.hasOwnProperty.call(memoryFallback[kind], key) ? memoryFallback[kind][key] : null;
+        },
+        setItem: function (kind, key, value) {
+          var s = getNativeStorage(kind);
+          if (s) {
+            try {
+              s.setItem(key, String(value));
+              return { ok: true };
+            } catch (e) {
+              return { ok: false, error: e.message || 'Storage write failed' };
+            }
+          }
+          memoryFallback[kind][key] = String(value);
+          return { ok: true };
+        },
+        removeItem: function (kind, key) {
+          var s = getNativeStorage(kind);
+          if (s) {
+            try { s.removeItem(key); return true; } catch (e) { return false; }
+          }
+          delete memoryFallback[kind][key];
+          return true;
+        },
+        clear: function (kind) {
+          var s = getNativeStorage(kind);
+          if (s) {
+            try { s.clear(); return true; } catch (e) { return false; }
+          }
+          memoryFallback[kind] = {};
+          return true;
+        },
+        entries: function (kind) {
+          var list = [];
+          var s = getNativeStorage(kind);
+          if (s) {
+            try {
+              for (var i = 0; i < s.length; i++) {
+                var k = s.key(i);
+                if (k !== null) {
+                  list.push({ key: k, value: s.getItem(k) || '', storage: kind === 'session' ? 'sessionStorage' : 'localStorage' });
+                }
+              }
+              return list;
+            } catch (e) {}
+          }
+          var obj = memoryFallback[kind];
+          Object.keys(obj).forEach(function (k) {
+            list.push({ key: k, value: obj[k], storage: kind === 'session' ? 'sessionStorage' : 'localStorage' });
+          });
+          return list;
+        }
+      };
+
+      function safeParseJSON(raw, fallback) {
+        if (!raw) return fallback;
+        try { return JSON.parse(raw); } catch (e) { return fallback; }
+      }
+
+      function formatBytes(bytes) {
+        if (bytes < 1024) return bytes + ' B';
+        return (bytes / 1024).toFixed(2) + ' KB';
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Seed initial demo keys if storage is completely empty so the playground & inspector are immediately rich
+      if (StorageBridge.entries('local').length === 0) {
+        StorageBridge.setItem('local', 'persistly.theme', 'dark-navy');
+      }
+      if (StorageBridge.entries('session').length === 0) {
+        StorageBridge.setItem('session', 'persistly.session.tabId', 'tab-' + Math.random().toString(36).slice(2, 7));
+      }
+
+      // Update storage mode badge
+      var modeText = document.getElementById('storage-mode-text');
+      if (usingFallback && modeText) {
+        modeText.textContent = 'Memory Fallback (Sandbox)';
+      }
+
+      // Mobile Navigation Toggle
+      var mobileBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', function () {
+          var isHidden = mobileMenu.hasAttribute('hidden');
+          if (isHidden) {
+            mobileMenu.removeAttribute('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileMenu.setAttribute('hidden', '');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      // =====================================================
+      // 3. INTERACTIVE STORAGE PLAYGROUND
+      // =====================================================
+      var activePgStorage = 'local';
+      var pgSelectLocal = document.getElementById('pg-select-local');
+      var pgSelectSession = document.getElementById('pg-select-session');
+      var pgActiveBadge = document.getElementById('pg-active-badge');
+      var pgKeyInput = document.getElementById('pg-key-input');
+      var pgValueInput = document.getElementById('pg-value-input');
+      var pgTableBody = document.getElementById('pg-table-body');
+      var pgTableCount = document.getElementById('pg-table-count');
+      var pgNotification = document.getElementById('pg-notification');
+      var pgNotificationIcon = document.getElementById('pg-notification-icon');
+      var pgNotificationText = document.getElementById('pg-notification-text');
+
+      function showPgNotice(message, isError) {
+        pgNotification.removeAttribute('hidden');
+        pgNotification.className = 'rounded-md px-4 py-3 border flex items-center justify-between gap-3 ' +
+          (isError
+            ? 'bg-dark-error-container/30 border-dark-error text-dark-error'
+            : 'bg-dark-surface-container-high border-success text-success');
+        pgNotificationIcon.textContent = isError ? 'error' : 'check_circle';
+        pgNotificationText.textContent = message;
+      }
+
+      document.getElementById('pg-notification-close').addEventListener('click', function () {
+        pgNotification.setAttribute('hidden', '');
+      });
+
+      function setPgStorage(kind) {
+        activePgStorage = kind;
+        if (kind === 'local') {
+          pgSelectLocal.className = 'px-4 py-2 rounded-DEFAULT font-mono text-mono-md bg-dark-primary-container text-dark-on-primary-container transition-colors duration-state-change';
+          pgSelectSession.className = 'px-4 py-2 rounded-DEFAULT font-mono text-mono-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change';
+          pgActiveBadge.textContent = 'localStorage';
+          pgActiveBadge.className = 'px-2.5 py-1 rounded-full bg-dark-primary-container/25 text-dark-primary font-mono text-mono-sm';
+        } else {
+          pgSelectSession.className = 'px-4 py-2 rounded-DEFAULT font-mono text-mono-md bg-dark-secondary text-dark-on-secondary transition-colors duration-state-change';
+          pgSelectLocal.className = 'px-4 py-2 rounded-DEFAULT font-mono text-mono-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change';
+          pgActiveBadge.textContent = 'sessionStorage';
+          pgActiveBadge.className = 'px-2.5 py-1 rounded-full bg-dark-secondary/20 text-dark-secondary font-mono text-mono-sm';
+        }
+        renderPlaygroundTable();
+      }
+
+      pgSelectLocal.addEventListener('click', function () { setPgStorage('local'); });
+      pgSelectSession.addEventListener('click', function () { setPgStorage('session'); });
+
+      function renderPlaygroundTable() {
+        var entries = StorageBridge.entries(activePgStorage);
+        pgTableCount.textContent = entries.length + (entries.length === 1 ? ' item' : ' items');
+        if (entries.length === 0) {
+          pgTableBody.innerHTML = '<tr><td colspan="3" class="px-4 py-8 text-center font-body text-body-md text-dark-on-surface-variant">No keys stored in ' + (activePgStorage === 'local' ? 'localStorage' : 'sessionStorage') + ' yet. Add one using the editor.</td></tr>';
+          return;
+        }
+        pgTableBody.innerHTML = entries.map(function (item) {
+          var safeKey = escapeHtml(item.key);
+          var safeVal = escapeHtml(item.value);
+          return '<tr class="hover:bg-dark-surface-container-high/40 transition-colors duration-state-change">' +
+            '<td class="px-4 py-3 font-mono text-mono-md text-dark-secondary break-all">' + safeKey + '</td>' +
+            '<td class="px-4 py-3 font-mono text-mono-sm text-dark-on-surface break-all max-w-xs">' + safeVal + '</td>' +
+            '<td class="px-4 py-3 text-right whitespace-nowrap">' +
+              '<button type="button" data-pg-load="' + safeKey + '" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface text-label-sm hover:bg-dark-surface-container-highest mr-1.5">Load</button>' +
+              '<button type="button" data-pg-del="' + safeKey + '" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-error-container/40 text-dark-error text-label-sm hover:bg-dark-error-container">Delete</button>' +
+            '</td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      pgTableBody.addEventListener('click', function (e) {
+        var loadBtn = e.target.closest('[data-pg-load]');
+        var delBtn = e.target.closest('[data-pg-del]');
+        if (loadBtn) {
+          var k = loadBtn.getAttribute('data-pg-load');
+          pgKeyInput.value = k;
+          pgValueInput.value = StorageBridge.getItem(activePgStorage, k) || '';
+          showPgNotice('Loaded "' + k + '" into editor.', false);
+        } else if (delBtn) {
+          var dk = delBtn.getAttribute('data-pg-del');
+          StorageBridge.removeItem(activePgStorage, dk);
+          showPgNotice('Deleted "' + dk + '" from ' + (activePgStorage === 'local' ? 'localStorage' : 'sessionStorage') + '.', false);
+          syncAllViews();
+        }
+      });
+
+      document.getElementById('pg-btn-save').addEventListener('click', function () {
+        var key = pgKeyInput.value.trim();
+        var val = pgValueInput.value;
+        if (!key) { showPgNotice('Please enter a storage key before saving.', true); return; }
+        var res = StorageBridge.setItem(activePgStorage, key, val);
+        if (!res.ok) { showPgNotice(res.error, true); return; }
+        showPgNotice('Saved "' + key + '" to ' + (activePgStorage === 'local' ? 'localStorage' : 'sessionStorage') + '.', false);
+        syncAllViews();
+      });
+
+      document.getElementById('pg-btn-retrieve').addEventListener('click', function () {
+        var key = pgKeyInput.value.trim();
+        if (!key) { showPgNotice('Enter a key to retrieve its value.', true); return; }
+        var val = StorageBridge.getItem(activePgStorage, key);
+        if (val === null) {
+          showPgNotice('Key "' + key + '" was not found in ' + (activePgStorage === 'local' ? 'localStorage' : 'sessionStorage') + '.', true);
+          return;
+        }
+        pgValueInput.value = val;
+        showPgNotice('Retrieved "' + key + '" successfully.', false);
+      });
+
+      document.getElementById('pg-btn-update').addEventListener('click', function () {
+        var key = pgKeyInput.value.trim();
+        var val = pgValueInput.value;
+        if (!key) { showPgNotice('Enter an existing key to update.', true); return; }
+        if (StorageBridge.getItem(activePgStorage, key) === null) {
+          showPgNotice('Key "' + key + '" does not exist yet. Use Save to create it.', true);
+          return;
+        }
+        StorageBridge.setItem(activePgStorage, key, val);
+        showPgNotice('Updated "' + key + '" in ' + (activePgStorage === 'local' ? 'localStorage' : 'sessionStorage') + '.', false);
+        syncAllViews();
+      });
+
+      document.getElementById('pg-btn-delete').addEventListener('click', function () {
+        var key = pgKeyInput.value.trim();
+        if (!key) { showPgNotice('Enter a key to delete.', true); return; }
+        if (StorageBridge.getItem(activePgStorage, key) === null) {
+          showPgNotice('Key "' + key + '" does not exist in ' + (activePgStorage === 'local' ? 'localStorage' : 'sessionStorage') + '.', true);
+          return;
+        }
+        StorageBridge.removeItem(activePgStorage, key);
+        pgValueInput.value = '';
+        showPgNotice('Deleted "' + key + '".', false);
+        syncAllViews();
+      });
+
+      // =====================================================
+      // 4. PERSISTENT FILTERS
+      // =====================================================
+      var FILTERS_KEY = 'persistly.filters';
+      var sampleTasks = [
+        { id: 1, title: 'Serialize User Preferences', category: 'Storage', status: 'Active', priority: 3, updated: '2026-12-14', summary: 'Store theme, density, and sidebar state cleanly with JSON.stringify.' },
+        { id: 2, title: 'Cross-Tab Storage Listener', category: 'Sync', status: 'Active', priority: 3, updated: '2026-12-13', summary: 'Listen to window storage events to keep multiple open tabs aligned.' },
+        { id: 3, title: 'Checkout Draft Autosave', category: 'Forms', status: 'In Review', priority: 2, updated: '2026-12-12', summary: 'Debounce form input writes to prevent data loss on accidental refresh.' },
+        { id: 4, title: 'Sanitize Stored Payloads', category: 'Security', status: 'Active', priority: 3, updated: '2026-12-11', summary: 'Validate parsed JSON schemas and never store sensitive auth tokens.' },
+        { id: 5, title: 'Tab-Scoped Wizard State', category: 'Storage', status: 'Completed', priority: 1, updated: '2026-12-10', summary: 'Isolate multi-step onboarding progress inside sessionStorage.' },
+        { id: 6, title: 'QuotaExceededError Handler', category: 'Security', status: 'In Review', priority: 2, updated: '2026-12-09', summary: 'Wrap setItem calls in try/catch to handle full storage gracefully.' }
+      ];
+
+      var defaultFilters = { search: '', category: 'all', status: 'all', sort: 'priority' };
+      var activeFilters = Object.assign({}, defaultFilters, safeParseJSON(StorageBridge.getItem('local', FILTERS_KEY), {}));
+
+      var fSearch = document.getElementById('filter-search');
+      var fCategory = document.getElementById('filter-category');
+      var fStatus = document.getElementById('filter-status');
+      var fSort = document.getElementById('filter-sort');
+      var fGrid = document.getElementById('filter-results-grid');
+
+      fSearch.value = activeFilters.search;
+      fCategory.value = activeFilters.category;
+      fStatus.value = activeFilters.status;
+      fSort.value = activeFilters.sort;
+
+      function saveAndRenderFilters() {
+        StorageBridge.setItem('local', FILTERS_KEY, JSON.stringify(activeFilters));
+        renderFilterResults();
+        syncAllViews();
+      }
+
+      function renderFilterResults() {
+        var q = activeFilters.search.trim().toLowerCase();
+        var filtered = sampleTasks.filter(function (t) {
+          var matchSearch = !q || t.title.toLowerCase().includes(q) || t.summary.toLowerCase().includes(q) || t.category.toLowerCase().includes(q);
+          var matchCat = activeFilters.category === 'all' || t.category === activeFilters.category;
+          var matchStatus = activeFilters.status === 'all' || t.status === activeFilters.status;
+          return matchSearch && matchCat && matchStatus;
+        });
+
+        filtered.sort(function (a, b) {
+          if (activeFilters.sort === 'title') return a.title.localeCompare(b.title);
+          if (activeFilters.sort === 'recent') return b.updated.localeCompare(a.updated);
+          return b.priority - a.priority;
+        });
+
+        if (filtered.length === 0) {
+          fGrid.innerHTML = '<div class="md:col-span-2 lg:col-span-3 rounded-lg bg-dark-surface-container border border-dark-outline-variant p-8 text-center font-body text-body-md text-dark-on-surface-variant">No tasks match the current filters. Try resetting filters.</div>';
+          return;
+        }
+
+        fGrid.innerHTML = filtered.map(function (t) {
+          var statusClass = t.status === 'Active'
+            ? 'bg-dark-secondary/20 text-dark-secondary'
+            : (t.status === 'Completed' ? 'bg-success/20 text-success' : 'bg-dark-primary-container/25 text-dark-primary');
+          return '<article class="h-full rounded-lg bg-dark-surface-container/90 border border-dark-outline-variant p-5 flex flex-col justify-between gap-4">' +
+            '<div class="flex flex-col gap-2">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<span class="px-2.5 py-0.5 rounded-full bg-dark-surface-container-high font-mono text-mono-sm text-dark-on-surface-variant">' + escapeHtml(t.category) + '</span>' +
+                '<span class="px-2.5 py-0.5 rounded-full font-body text-label-sm ' + statusClass + '">' + escapeHtml(t.status) + '</span>' +
+              '</div>' +
+              '<h3 class="font-headline text-title-md text-dark-on-surface">' + escapeHtml(t.title) + '</h3>' +
+              '<p class="font-body text-body-md text-dark-on-surface-variant">' + escapeHtml(t.summary) + '</p>' +
+            '</div>' +
+            '<footer class="pt-3 border-t border-dark-outline-variant/40 flex items-center justify-between text-label-sm text-dark-on-surface-variant">' +
+              '<span class="font-mono tabular-nums">' + escapeHtml(t.updated) + '</span>' +
+              '<span>Priority P' + t.priority + '</span>' +
+            '</footer>' +
+          '</article>';
+        }).join('');
+      }
+
+      fSearch.addEventListener('input', function () { activeFilters.search = fSearch.value; saveAndRenderFilters(); });
+      fCategory.addEventListener('change', function () { activeFilters.category = fCategory.value; saveAndRenderFilters(); });
+      fStatus.addEventListener('change', function () { activeFilters.status = fStatus.value; saveAndRenderFilters(); });
+      fSort.addEventListener('change', function () { activeFilters.sort = fSort.value; saveAndRenderFilters(); });
+      document.getElementById('filter-reset-btn').addEventListener('click', function () {
+        activeFilters = Object.assign({}, defaultFilters);
+        fSearch.value = activeFilters.search;
+        fCategory.value = activeFilters.category;
+        fStatus.value = activeFilters.status;
+        fSort.value = activeFilters.sort;
+        saveAndRenderFilters();
+      });
+
+      // =====================================================
+      // 5. BOOKMARKS MANAGER
+      // =====================================================
+      var BOOKMARKS_KEY = 'persistly.bookmarks';
+      var bookmarkResources = [
+        { id: 'bm-1', title: 'State Sync Patterns', tag: 'Architecture', api: 'localStorage', desc: 'Synchronize filter state and preferences across tabs using storage events.' },
+        { id: 'bm-2', title: 'Safe JSON Serialization', tag: 'Best Practice', api: 'JSON API', desc: 'Guard JSON.parse against malformed payloads with defensive fallback helpers.' },
+        { id: 'bm-3', title: 'Tab-Isolated Checkout', tag: 'E-Commerce', api: 'sessionStorage', desc: 'Keep multi-tab shopping carts or checkout steps independent per browser tab.' },
+        { id: 'bm-4', title: 'Autosaving Draft Forms', tag: 'UX Pattern', api: 'localStorage', desc: 'Preserve long-form user input across accidental reloads and network drops.' },
+        { id: 'bm-5', title: 'Storage Quota Guardrails', tag: 'Resilience', api: 'try / catch', desc: 'Handle QuotaExceededError and private-browsing SecurityError gracefully.' },
+        { id: 'bm-6', title: 'Key Namespacing Guide', tag: 'Convention', api: 'localStorage', desc: 'Prefix keys with app and feature scopes to avoid collisions on shared origins.' }
+      ];
+
+      var savedBookmarks = safeParseJSON(StorageBridge.getItem('local', BOOKMARKS_KEY), ['bm-1', 'bm-4']);
+      if (!Array.isArray(savedBookmarks)) savedBookmarks = [];
+      var bmViewMode = 'all';
+
+      var bmTabAll = document.getElementById('bm-tab-all');
+      var bmTabSaved = document.getElementById('bm-tab-saved');
+      var bmSavedCount = document.getElementById('bm-saved-count');
+      var bmGrid = document.getElementById('bookmarks-grid');
+
+      function setBookmarkView(mode) {
+        bmViewMode = mode;
+        if (mode === 'all') {
+          bmTabAll.className = 'px-4 py-2 rounded-DEFAULT font-body text-label-lg bg-dark-primary-container text-dark-on-primary-container transition-colors duration-state-change';
+          bmTabSaved.className = 'px-4 py-2 rounded-DEFAULT font-body text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change inline-flex items-center gap-2';
+          bmTabAll.setAttribute('aria-selected', 'true');
+          bmTabSaved.setAttribute('aria-selected', 'false');
+        } else {
+          bmTabSaved.className = 'px-4 py-2 rounded-DEFAULT font-body text-label-lg bg-dark-primary-container text-dark-on-primary-container transition-colors duration-state-change inline-flex items-center gap-2';
+          bmTabAll.className = 'px-4 py-2 rounded-DEFAULT font-body text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change';
+          bmTabSaved.setAttribute('aria-selected', 'true');
+          bmTabAll.setAttribute('aria-selected', 'false');
+        }
+        renderBookmarks();
+      }
+
+      bmTabAll.addEventListener('click', function () { setBookmarkView('all'); });
+      bmTabSaved.addEventListener('click', function () { setBookmarkView('saved'); });
+
+      function renderBookmarks() {
+        bmSavedCount.textContent = String(savedBookmarks.length);
+        var items = bmViewMode === 'saved'
+          ? bookmarkResources.filter(function (r) { return savedBookmarks.indexOf(r.id) !== -1; })
+          : bookmarkResources;
+
+        if (items.length === 0) {
+          bmGrid.innerHTML = '<div class="md:col-span-2 lg:col-span-3 rounded-lg bg-dark-surface-container border border-dark-outline-variant p-8 text-center font-body text-body-md text-dark-on-surface-variant">No saved bookmarks yet. Switch to All Resources and click a bookmark icon to save items.</div>';
+          return;
+        }
+
+        bmGrid.innerHTML = items.map(function (r) {
+          var isSaved = savedBookmarks.indexOf(r.id) !== -1;
+          return '<article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-dark-surface-container/90 backdrop-blur-md border border-dark-outline-variant p-6 shadow-lg flex flex-col justify-between gap-4">' +
+            '<header class="flex items-start justify-between gap-3">' +
+              '<div class="flex flex-col gap-1">' +
+                '<h3 class="font-headline text-title-lg text-dark-on-surface">' + escapeHtml(r.title) + '</h3>' +
+                '<p class="font-body text-label-sm text-dark-on-surface-variant">' + escapeHtml(r.tag) + '</p>' +
+              '</div>' +
+              '<button type="button" data-bm-toggle="' + r.id + '" aria-label="' + (isSaved ? 'Remove bookmark' : 'Bookmark item') + '" class="inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT ' + (isSaved ? 'bg-dark-primary-container text-dark-on-primary-container' : 'bg-dark-surface-container-high text-dark-on-surface-variant hover:text-dark-on-surface') + ' transition-colors duration-state-change">' +
+                '<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: \'FILL\' ' + (isSaved ? '1' : '0') + ';" aria-hidden="true">bookmark</span>' +
+              '</button>' +
+            '</header>' +
+            '<p class="font-body text-body-md text-dark-on-surface-variant">' + escapeHtml(r.desc) + '</p>' +
+            '<footer class="flex items-center justify-between pt-3 border-t border-dark-outline-variant/50">' +
+              '<span class="font-mono text-mono-sm text-dark-secondary">' + escapeHtml(r.api) + '</span>' +
+              '<button type="button" data-bm-toggle="' + r.id + '" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-DEFAULT bg-dark-surface-container-high text-dark-on-surface text-label-sm hover:bg-dark-surface-container-highest transition-colors duration-state-change">' +
+                (isSaved ? 'Remove Bookmark' : 'Save Item') +
+              '</button>' +
+            '</footer>' +
+          '</article>';
+        }).join('');
+      }
+
+      bmGrid.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-bm-toggle]');
+        if (!btn) return;
+        var id = btn.getAttribute('data-bm-toggle');
+        var idx = savedBookmarks.indexOf(id);
+        if (idx === -1) savedBookmarks.push(id);
+        else savedBookmarks.splice(idx, 1);
+        StorageBridge.setItem('local', BOOKMARKS_KEY, JSON.stringify(savedBookmarks));
+        renderBookmarks();
+        syncAllViews();
+      });
+
+      // =====================================================
+      // 6. SMART FORM PERSISTENCE
+      // =====================================================
+      var FORM_KEY = 'persistly.smartForm';
+      var formEl = document.getElementById('smart-profile-form');
+      var fName = document.getElementById('form-name');
+      var fEmail = document.getElementById('form-email');
+      var fRole = document.getElementById('form-role');
+      var fEnv = document.getElementById('form-env');
+      var fNotes = document.getElementById('form-notes');
+      var fUpdates = document.getElementById('form-updates');
+      var fAutoText = document.getElementById('form-autosave-text');
+
+      var restoredForm = safeParseJSON(StorageBridge.getItem('local', FORM_KEY), null);
+      if (restoredForm) {
+        fName.value = restoredForm.fullName || '';
+        fEmail.value = restoredForm.email || '';
+        fRole.value = restoredForm.role || '';
+        fEnv.value = restoredForm.environment || 'Production';
+        fNotes.value = restoredForm.notes || '';
+        fUpdates.checked = Boolean(restoredForm.updates);
+        fAutoText.textContent = 'Restored from localStorage';
+      }
+
+      function persistFormDraft() {
+        var payload = {
+          fullName: fName.value,
+          email: fEmail.value,
+          role: fRole.value,
+          environment: fEnv.value,
+          notes: fNotes.value,
+          updates: fUpdates.checked
+        };
+        StorageBridge.setItem('local', FORM_KEY, JSON.stringify(payload));
+        fAutoText.textContent = 'Autosaved just now';
+        syncAllViews();
+      }
+
+      formEl.addEventListener('input', persistFormDraft);
+      formEl.addEventListener('change', persistFormDraft);
+
+      document.getElementById('form-clear-btn').addEventListener('click', function () {
+        StorageBridge.removeItem('local', FORM_KEY);
+        formEl.reset();
+        fAutoText.textContent = 'Saved data cleared';
+        syncAllViews();
+      });
+
+      // =====================================================
+      // 7. STORAGE INSPECTOR
+      // =====================================================
+      var inspectorFilter = document.getElementById('inspector-filter');
+      var inspectorBody = document.getElementById('inspector-table-body');
+      var inspectorCount = document.getElementById('inspector-total-count');
+      var inspectorBytes = document.getElementById('inspector-total-bytes');
+      var usageBarLocal = document.getElementById('usage-bar-local');
+      var usageBarSession = document.getElementById('usage-bar-session');
+      var usageLabelLocal = document.getElementById('usage-label-local');
+      var usageLabelSession = document.getElementById('usage-label-session');
+
+      function renderInspector() {
+        var localEntries = StorageBridge.entries('local');
+        var sessionEntries = StorageBridge.entries('session');
+
+        // Update hero counters
+        document.getElementById('hero-local-count').textContent = String(localEntries.length);
+        document.getElementById('hero-session-count').textContent = String(sessionEntries.length);
+
+        var localBytes = localEntries.reduce(function (acc, i) { return acc + (i.key.length + i.value.length) * 2; }, 0);
+        var sessionBytes = sessionEntries.reduce(function (acc, i) { return acc + (i.key.length + i.value.length) * 2; }, 0);
+        var totalBytes = localBytes + sessionBytes;
+
+        inspectorCount.textContent = String(localEntries.length + sessionEntries.length);
+        inspectorBytes.textContent = formatBytes(totalBytes);
+        usageLabelLocal.textContent = 'localStorage: ' + formatBytes(localBytes) + ' (' + localEntries.length + ' keys)';
+        usageLabelSession.textContent = 'sessionStorage: ' + formatBytes(sessionBytes) + ' (' + sessionEntries.length + ' keys)';
+
+        if (totalBytes === 0) {
+          usageBarLocal.style.width = '50%';
+          usageBarSession.style.width = '50%';
+        } else {
+          var localPct = Math.round((localBytes / totalBytes) * 100);
+          usageBarLocal.style.width = localPct + '%';
+          usageBarSession.style.width = (100 - localPct) + '%';
+        }
+
+        var filterVal = inspectorFilter.value;
+        var combined = [];
+        if (filterVal === 'all' || filterVal === 'localStorage') combined = combined.concat(localEntries);
+        if (filterVal === 'all' || filterVal === 'sessionStorage') combined = combined.concat(sessionEntries);
+
+        if (combined.length === 0) {
+          inspectorBody.innerHTML = '<tr><td colspan="5" class="px-4 py-8 text-center font-body text-body-md text-dark-on-surface-variant">No storage entries found for this filter.</td></tr>';
+          return;
+        }
+
+        inspectorBody.innerHTML = combined.map(function (item) {
+          var bytes = (item.key.length + item.value.length) * 2;
+          var isLocal = item.storage === 'localStorage';
+          var badgeClass = isLocal
+            ? 'bg-dark-primary-container/25 text-dark-primary'
+            : 'bg-dark-secondary/20 text-dark-secondary';
+          return '<tr class="hover:bg-dark-surface-container-high/40 transition-colors duration-state-change">' +
+            '<td class="px-4 py-3 font-mono text-mono-md text-dark-on-surface break-all">' + escapeHtml(item.key) + '</td>' +
+            '<td class="px-4 py-3 font-mono text-mono-sm text-dark-on-surface-variant break-all max-w-sm">' + escapeHtml(item.value) + '</td>' +
+            '<td class="px-4 py-3 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full font-mono text-mono-sm ' + badgeClass + '">' + item.storage + '</span></td>' +
+            '<td class="px-4 py-3 font-mono text-mono-sm text-dark-on-surface-variant tabular-nums whitespace-nowrap">' + formatBytes(bytes) + '</td>' +
+            '<td class="px-4 py-3 text-right whitespace-nowrap">' +
+              '<button type="button" data-insp-del-kind="' + (isLocal ? 'local' : 'session') + '" data-insp-del-key="' + escapeHtml(item.key) + '" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-error-container/40 text-dark-error text-label-sm hover:bg-dark-error-container transition-colors duration-state-change">Delete</button>' +
+            '</td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      inspectorFilter.addEventListener('change', renderInspector);
+      inspectorBody.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-insp-del-key]');
+        if (!btn) return;
+        var kind = btn.getAttribute('data-insp-del-kind');
+        var key = btn.getAttribute('data-insp-del-key');
+        StorageBridge.removeItem(kind, key);
+        syncAllViews();
+      });
+
+      document.getElementById('inspector-clear-all').addEventListener('click', function () {
+        StorageBridge.clear('local');
+        StorageBridge.clear('session');
+        syncAllViews();
+      });
+
+      // =====================================================
+      // 8. COPY CODE BUTTONS
+      // =====================================================
+      document.querySelectorAll('.copy-code-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('data-copy-target');
+          var el = document.getElementById(targetId);
+          if (!el) return;
+          var text = el.textContent;
+          var label = btn.querySelector('span[data-design-text-token]');
+          var done = function () {
+            if (label) label.textContent = 'Copied!';
+            setTimeout(function () { if (label) label.textContent = 'Copy'; }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(done);
+          } else {
+            done();
+          }
+        });
+      });
+
+      // =====================================================
+      // 9. FAQ ACCORDION
+      // =====================================================
+      document.querySelectorAll('.faq-trigger').forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          var expanded = trigger.getAttribute('aria-expanded') === 'true';
+          var panel = trigger.nextElementSibling;
+          var icon = trigger.querySelector('.material-symbols-outlined');
+          trigger.setAttribute('aria-expanded', String(!expanded));
+          if (expanded) {
+            panel.setAttribute('hidden', '');
+            if (icon) icon.classList.remove('rotate-180');
+          } else {
+            panel.removeAttribute('hidden');
+            if (icon) icon.classList.add('rotate-180');
+          }
+        });
+      });
+
+      function syncAllViews() {
+        renderPlaygroundTable();
+        renderInspector();
+      }
+
+      // Initial render
+      renderFilterResults();
+      renderBookmarks();
+      syncAllViews();
+    })();
+  </script>
+
+
+</body></html>
